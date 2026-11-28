@@ -1,0 +1,269 @@
+# PLP Assignment: Technical Documentation
+
+# PART A — USER MANUAL PROCEDURE
+
+## Task: Setting Up a GitHub Repository from Scratch and Making a First Commit
+
+### 1. Introduction
+
+GitHub is an online platform that allows developers to store, manage, and share their programming projects. It uses Git, a version control system that tracks changes made to files over time.
+
+This procedure explains how a first-semester computing student can create a GitHub repository, connect it to a local computer, and make their first commit.
+
+### 2. Prerequisites
+
+Before starting, ensure that you have the following:
+
+1. A computer running Windows, macOS, or Linux.
+2. A stable internet connection.
+3. A web browser such as Google Chrome or Microsoft Edge.
+4. A GitHub account. You can create one at https://github.com.
+5. Git installed on your computer. Download it from https://git-scm.com/downloads.
+6. A basic text editor such as Visual Studio Code or Notepad.
+7. Basic knowledge of creating and saving files and folders.
+
+### 3. Step-by-Step Procedure
+
+**Step 1: Open GitHub**
+
+- Action: Open your web browser and visit https://github.com.
+- Expected result: The GitHub homepage appears.
+
+**Step 2: Sign in to GitHub**
+
+- Action: Enter your GitHub username and password and click Sign in.
+- Expected result: Your GitHub dashboard opens.
+
+**Step 3: Create a new repository**
+
+- Action: Click the New repository option.
+- Expected result: The Create a new repository page appears.
+
+**Step 4: Enter the repository name**
+
+- Action: Type `my-first-project` in the Repository name field.
+- Expected result: The repository name is displayed in the field.
+
+**Step 5: Add a repository description**
+
+- Action: Enter "My first GitHub project" in the Description field.
+- Expected result: The repository description appears.
+
+**Step 6: Select repository visibility**
+
+- Action: Select Public as the repository visibility.
+- Expected result: The repository is configured to be publicly accessible.
+
+**Step 7: Initialize the repository**
+
+- Action: Select the Add a README file checkbox.
+- Expected result: GitHub is configured to create a README.md file.
+
+**Step 8: Create the repository**
+
+- Action: Click the Create repository button.
+- Expected result: Your new repository page opens.
+
+**Step 9: Create a project folder**
+
+- Action: Create a folder named `my-first-project` on your computer.
+- Expected result: An empty project folder appears on your computer.
+
+**Step 10: Open the project folder in a terminal**
+
+- Action: Open a terminal inside the `my-first-project` folder.
+- Expected result: The terminal opens with the project folder as its current working directory.
+
+**Step 11: Initialize Git**
+
+- Action: Enter `git init` in the terminal.
+- Expected result: Git initializes a new local repository.
+
+**Step 12: Create a project file**
+
+- Action: Create a file named `index.html` inside the project folder.
+- Expected result: The index.html file appears in the project folder.
+
+**Step 13: Add content to the project file**
+
+- Action: Enter `<h1>My First GitHub Project</h1>` into index.html and save it.
+- Expected result: The HTML file contains the heading.
+
+**Step 14: Add the file to Git staging**
+
+- Action: Enter `git add index.html` in the terminal.
+- Expected result: The index.html file is added to the staging area.
+
+**Step 15: Make the first commit**
+
+- Action: Enter `git commit -m "My first commit"` in the terminal.
+- Expected result: Git creates the first commit containing the index.html file.
+
+**Step 16: Connect the local repository to GitHub**
+
+- Action: Enter `git remote add origin https://github.com/YOUR-USERNAME/my-first-project.git` in the terminal, replacing YOUR-USERNAME with your GitHub username.
+- Expected result: The local repository is connected to the GitHub repository.
+
+**Step 17: Set the main branch name**
+
+- Action: Enter `git branch -M main` in the terminal.
+- Expected result: The local branch is named main.
+
+**Step 18: Upload the project to GitHub**
+
+- Action: Enter `git push -u origin main` in the terminal.
+- Expected result: The local commit is uploaded to the GitHub repository.
+
+### 4. Screenshot Description
+
+**Screenshot 1: GitHub Repository Dashboard**
+
+The screenshot should show the newly created repository named `my-first-project` on GitHub. It should display the repository name, README.md file, and repository description.
+
+**Screenshot 2: Successful Git Commit**
+
+The screenshot should show the terminal displaying the successful execution of the `git commit -m "My first commit"` command.
+
+**Screenshot 3: Uploaded Project on GitHub**
+
+The screenshot should show the GitHub repository containing the `index.html` file after successfully pushing the project. The screenshot should demonstrate that the local project has been uploaded.
+
+### 5. Troubleshooting
+
+**Common Error: Git is not recognized as an internal or external command.**
+
+This error usually occurs when Git has not been installed or its installation directory has not been added to the computer's PATH environment variable.
+
+**Solution:**
+
+1. Download Git from https://git-scm.com/downloads.
+2. Install Git using the recommended installation settings.
+3. Close and reopen the terminal.
+4. Run `git --version` to confirm that Git is installed correctly.
+
+**Expected result:** The terminal displays the installed Git version.
+
+### 6. Conclusion
+
+Following this procedure, a beginner can successfully create a GitHub repository, initialize a local Git repository, track project files, make a first commit, and upload the project to GitHub. These skills provide a foundation for collaborative software development and professional project management.
+
+---
+
+# PART B — API REFERENCE ENTRY
+
+## API Documentation: Create a New Task
+
+### 1. Overview
+
+The Create Task API endpoint allows an authenticated user to create a new task within an existing project management application.
+
+A task contains a title, an optional description, an assigned user, a due date, and a priority level.
+
+After successfully creating a task, the API returns the newly created task information, including its unique ID, project ID, creation date, and task status.
+
+### 2. Endpoint Information
+
+| Property | Description |
+|---|---|
+| API Name | Create Task API |
+| HTTP Method | POST |
+| Endpoint Path | `/api/v1/projects/{project_id}/tasks` |
+| Authentication | Required |
+| Content Type | application/json |
+| Response Format | application/json |
+
+**Example endpoint:**
+
+`POST https://api.example.com/api/v1/projects/101/tasks`
+
+### 3. Description
+
+This endpoint creates a new task under a specified project.
+
+The user must be authenticated before making the request. The project must exist, and the assigned user must be a valid user with permission to access the project.
+
+The API validates the submitted information before saving the task.
+
+### 4. Request Parameters
+
+#### A. Path Parameters
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| project_id | Integer | Yes | The unique ID of the project where the task will be created. |
+
+Example:
+
+`/api/v1/projects/101/tasks`
+
+In this example, `101` is the project ID.
+
+#### B. Query Parameters
+
+This endpoint does not require any query parameters.
+
+#### C. Request Body Parameters
+
+The request body must be formatted as JSON.
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| title | String | Yes | The name or title of the task. |
+| description | String | No | Additional information explaining the task. |
+| assignee_id | Integer | Yes | The unique ID of the user assigned to complete the task. |
+| due_date | String (Date) | Yes | The deadline for completing the task, using YYYY-MM-DD format. |
+| priority | String | Yes | The priority level of the task. Accepted values are low, medium, and high. |
+
+### 5. Required Request Headers
+
+| Header | Required | Description |
+|---|---|---|
+| Authorization | Yes | Contains the user's access token for authentication. |
+| Content-Type | Yes | Specifies that the request body is in JSON format. |
+| Accept | Yes | Specifies that the client expects a JSON response. |
+
+**Example headers:**
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+Accept: application/json
+```
+
+The access token must be valid and must belong to an authenticated user.
+
+### 6. Example Request Body
+
+The following example shows how to submit a request to create a new task.
+
+```json
+{
+  "title": "Complete API Documentation",
+  "description": "Write and review the API documentation for the project management application.",
+  "assignee_id": 25,
+  "due_date": "2026-12-15",
+  "priority": "high"
+}
+```
+
+**Explanation:**
+
+- `title`: Identifies the task.
+- `description`: Provides additional details about the task.
+- `assignee_id`: Identifies the user responsible for completing the task.
+- `due_date`: Specifies the task deadline.
+- `priority`: Indicates the importance of the task.
+
+### 7. HTTP Response Codes
+
+The API may return the following HTTP response codes:
+
+| Status Code | Response | Description |
+|---|---|---|
+| 201 | Created | The task has been successfully created. |
+| 400 | Bad Request | The request contains invalid data or an incorrectly formatted JSON body. |
+| 401 | Unauthorized | Authentication is missing or the access token is invalid or expired. |
+| 403 | Forbidden | The authenticated user does not have permission to create tasks in the specified project. |
+| 404 | Not Found | The specified project or assigned user does not exist or cannot be found. |
+| 409 | Conflict | The request conflicts with an existing resource or project constraint. |
+| 415 | Unsupported Media Type | The request does
